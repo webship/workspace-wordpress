@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos)،",
+  ".ddev.site, or with `--runtime docker`,": ".ddev.site، أو بـ `--runtime docker`،",
+  "\"` runs WP-CLI in it,": "\"` يشغّل WP-CLI فيه،",
+  "` says what the site is; `--run \"": "` يبيّن ماهية الموقع؛ و`--run \"",
+  "` sets up webship-js with the WordPress step pack; `--run` runs the suite.": "` يجهّز webship-js مع حزمة خطوات WordPress؛ ويشغّل `--run` مجموعة الاختبارات.",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-wordpress-cli.sh": "`bash cmd-tools-wordpress-cli.sh",
+  "`bash cmd-wordpress-project.sh": "`bash cmd-wordpress-project.sh",
+  "in a container like every other project: on DDEV by default, at https://": "في حاوية مثل أي مشروع آخر: على DDEV افتراضيًا، على https://",
+  "WordPress": "WordPress"
+}
