@@ -1,0 +1,11 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),",
+  ".ddev.site, or with `--runtime docker`,",
+  "\"` runs WP-CLI in it,",
+  "` says what the site is; `--run \"",
+  "` sets up webship-js with the WordPress step pack; `--run` runs the suite.",
+  "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-wordpress-cli.sh",
+  "`bash cmd-wordpress-project.sh",
+  "in a container like every other project: on DDEV by default, at https://"
+]
