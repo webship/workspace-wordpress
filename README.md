@@ -1,5 +1,9 @@
 # @webship.co/workspace-wordpress
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-wordpress) · [GitHub](https://github.com/webship/workspace-wordpress) · [Issues](https://github.com/webship/workspace-wordpress/issues) · [Releases](https://github.com/webship/workspace-wordpress/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/wordpress) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 WordPress for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder
 that makes a real WordPress site in a container, a WP-CLI tool for the sites it built, the default
 accounts, the [WordPress step pack](https://github.com/webship/wordpress-steps) wired into the
@@ -13,15 +17,17 @@ A site is also built on Docker Compose or on a Kubernetes cluster: see [Runtimes
 This is the reference platform plugin: the plugins for the other platforms are made from it, see
 [docs/cms-plugin-pattern.md](docs/cms-plugin-pattern.md).
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-wordpress   # npm install into the dashboard
+bash core/scripts/plugins.sh --require @webship.co/workspace-wordpress   # npm install into the dashboard
 bash core/scripts/plugins.sh --activate wordpress                            # plugins.wordpress in settings.yml
 bash core/scripts/plugins.sh --install wordpress                             # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure wordpress                           # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require wordpress --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays, and a folder's own
@@ -82,6 +88,20 @@ A workspace that knows none of this (Webship Workspace 1.0.8 and older) ignores 
 | `docs/plugin-items-pattern.md` | How any plugin carries its own commands and AI items, and how to prove it |
 
 The `workspacePlugin` block in `package.json` is the manifest the installer reads.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of WordPress (the build makes them with its own tools).
+
+| User | Role in WordPress | What they can do |
+| --- | --- | --- |
+| `administrator` | administrator | Everything: plugins, themes, users, settings |
+| `editor` | editor | Publishes and manages every post and page, moderates comments |
+| `author` | author | Writes, publishes and deletes own posts, uploads media |
+| `contributor` | contributor | Writes own drafts, cannot publish |
+| `subscriber` | subscriber | Reads and manages own profile |
+
+Roles as WordPress documents them: https://wordpress.org/documentation/article/roles-and-capabilities/
 
 ## The commands
 
